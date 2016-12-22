@@ -1,5 +1,5 @@
 <img align="right" src="https://raw.githubusercontent.com/sanidgmbh/debugghost/master/debugghostlib/src/main/res/mipmap-xxxhdpi/ic_ghost.png" />
-# Welcome to the DebugGhost wiki!
+# DebugGhost
 An Android Developer Tool
 
 ## Getting started
