@@ -85,6 +85,8 @@ public class MyApp extends AbstractDebugGhostExampleApplication {
 ```
 In this Application class we reference the DebugGhostBridge and also start it.
 
+[No SQLite Database?](./2---configuration#using-debugghost-without-sqlite-database)
+
 #### Include DebugGhostBridge
 In the debug package (or whatever product-flavour you chose) I usually create a debugghost-package to seperate this part (`your.app.package.debugghost`) and add the DebugGhostBridge (referenced in our Application class) to it. It looks like this:
 ```java
@@ -101,10 +103,11 @@ public class DebugGhostBridge extends AbstractDebugGhostBridge {
     }
 }
 ```
+[Using GhostCommands](./2---Configuration#using-ghostcommands)
 
 Your project tree now looks something like this:
 
-´// TODO´
+´TODO´
 
 ## Browsing SQLite database and getting device info
 Without doing anything more you can start your app and the DebugGhostService (depending on your build-type or product-flavour configuration) will start. In the notification bar the service tells you on which IP and port (default is 8080) it is running.
