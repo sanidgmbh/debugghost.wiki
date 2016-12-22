@@ -6,3 +6,6 @@ An Android Developer Tool
 
 * [Getting started](./1---getting-started)
 * [Configuration](./2---configuration)
+
+## Sample project
+[Here's a sample project for testing](https://github.com/sanidgmbh/debugghostexample)
