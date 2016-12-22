@@ -16,7 +16,7 @@ mDebugGhostBridge.startDebugGhost();
 ## Using GhostCommands
 GhostCommands execute code in your app with just clicking on the button in your browser. 
 
-To create a command, your class must conform to the GhostCommand-Interface. You can also just extend the AbstractGhostCommand class. For a demo, you can copy the following class:
+To create a command, your class must conform to the `GhostCommand`-Interface. You can also just extend the `AbstractGhostCommand` class. For a demo, you can copy the following class:
 ```java
 public class GhostToastCommand extends AbstractGhostCommand {
     
