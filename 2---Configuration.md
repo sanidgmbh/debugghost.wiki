@@ -58,6 +58,9 @@ For a default value, just write it in the placeholders:
   addGhostCommand(new GhostToastCommand(mContext, "Send scary toast", "scary_toast", "[my default-value]"));
 ...
 ```
+Commands with and without text fields are seperated in the browser window:
+![command windows](https://github.com/sanidgmbh/debugghost/blob/master/wiki/screenshot_debugghost_commands.png)
+
 #### Restrictions
 * Whitespaces are not allowed in the command-key. Use snake-case (`scary_toast`)
 * You can not use the tilde (`~`) in any of the command fields (name, key, value). It's is a reserved character for GhostCommands.
