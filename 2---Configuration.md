@@ -61,4 +61,4 @@ Commands with and without text fields are seperated in the browser window:
 
 #### Restrictions
 * Whitespaces are not allowed in the command-key. Use snake-case (`scary_toast`)
-* You can not use the tilde (`~`) in any of the command fields (name, key, value). It's is a reserved character for GhostCommands.
+* You can not use the tilde (`~`) in any of the command fields (name, key, value). It's a reserved character for GhostCommands.
