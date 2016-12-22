@@ -107,7 +107,7 @@ public class DebugGhostBridge extends AbstractDebugGhostBridge {
 
 Your project tree now looks something like this:
 
-´TODO´
+![project tree](https://github.com/sanidgmbh/debugghost/blob/master/wiki/screenshot_debugghost_project-tree.png)
 
 ## Browsing SQLite database and getting device info
 Without doing anything more you can start your app and the DebugGhostService (depending on your build-type or product-flavour configuration) will start. In the notification bar the service tells you on which IP and port (default is 8080) it is running.
