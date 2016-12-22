@@ -107,3 +107,10 @@ public class DebugGhostBridge extends AbstractDebugGhostBridge {
 ```
 
 Your project tree now looks something like this:
+
+## Browsing SQLite database and getting device info
+Without doing anything more you can start your app and the DebugGhostService (depending on your build-type or product-flavour configuration) will start. In the notification bar the service tells you on which IP and port (default is 8080) it is running.
+Connect to the device in **the same local network** via your browsser on the development machine.
+```bash
+http://<my-ip>:8080
+```
