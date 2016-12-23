@@ -115,3 +115,7 @@ Connect to the device in **the same local network** via your browsser on the dev
 ```bash
 http://<my-ip>:8080
 ```
+
+***
+
+[Next: Configuration >](../2---Configuration)
