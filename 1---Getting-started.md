@@ -59,7 +59,7 @@ public class AbstractDebugGhostExampleApplication extends Application {
     }
 }
 ```
-Now, for your release build type (or product flavour), you add the following Application class to your `release` (or product-flafour) folder (also under `java` > `your.app.package`):
+Now, for your release build type (or product flavour), you add the following Application class to your `release` (or product-flavour) folder (also under `java` > `your.app.package`):
 ```java
 public class MyApp extends AbstractDebugGhostExampleApplication {
     @Override
@@ -68,8 +68,19 @@ public class MyApp extends AbstractDebugGhostExampleApplication {
     }
 }
 ```
-This is the application class that will not reference DebugGhostLib.
-Now, for your debug build type (or product flavour), you add the following Application class to your `debug` (or product-flafour) folder (also under `java` > `your.app.package`):
+This is the application class that will **not** reference DebugGhostLib.
+
+Also tell your `AndroidManifest.xml`that you're using your own application class; this will be done in your `main` folder:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest package="demo.app.android.sanid.com.debugghostexample" xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- permissions go here -->
+    <application android:name=".MyApp"> <!-- register your own application class -->
+        <!-- your activities go here -->
+    </application>
+</manifest>
+```
+Now, for your debug build type (or product flavour), you add the following Application class to your `debug` (or product-flavour) folder (also under `java` > `your.app.package`):
 ```java
 public class MyApp extends AbstractDebugGhostExampleApplication {
     private DebugGhostBridge mDebugGhostBridge;
@@ -111,7 +122,7 @@ Your project tree now looks something like this:
 
 ## Browsing SQLite database and getting device info
 Without doing anything more you can start your app and the DebugGhostService (depending on your build-type or product-flavour configuration) will start. In the notification bar the service tells you on which IP and port (default is 8080) it is running.
-Connect to the device in **the same local network** via your browsser on the development machine.
+Connect to the device in **the same local network** via your browser on the development machine.
 ```bash
 http://<my-ip>:8080
 ```
