@@ -129,4 +129,4 @@ http://<my-ip>:8080
 
 ***
 
-[Next: Configuration >](../2---Configuration)
+[Next: Configuration >](./2---Configuration)
