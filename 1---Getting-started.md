@@ -3,8 +3,10 @@ Follow these steps to get DebugGhost up and running in your project:
 * [include the lib in your project](#include-the-lib-in-your-project) (for debug build-type or a certain product-flavour)
     * [as lib with jitpack.io](#add-lib-with-jitpack.io) (no maven repo yet, sry)
     * [as module in your project](#add-lib-as-module-in-your-project)
-* [setup Application class](#setup-application-class)
-    * [include DebugGhostBridge](#include-Debugghostbridge)
+* [setup app environment](#setup-app-environment)
+    * [using abstract application class](#using-abstract-application-class)
+    * [using reflection (shorter way)](#using-reflection-shorter-way)
+    * [include DebugGhostBridge](#include-debugghostbridge)
 
 ## Include the lib in your project
 ### Add lib with jitpack.io
@@ -48,8 +50,10 @@ dependencies {
   // <productFlavourName>Compile project(path: ':debugghostlib')
 }
 ```
-### Setup Application class
-In order to only compile DebugGhostLib in certain build-types or product-flavours we need an abstract Application class which will be derived in the special flavours. Put the following class in your `main` folder (under `java` > `your.app.package`):
+### Setup App Environment
+
+#### Using abstract application class
+In order to only compile DebugGhostLib in certain build-types or product-flavours we can create an abstract Application class which will be derived in the special flavours. Put the following class in your `main` folder (under `java` > `your.app.package`):
 ```java
 public class AbstractDebugGhostExampleApplication extends Application {
     @Override
@@ -95,6 +99,37 @@ public class MyApp extends AbstractDebugGhostExampleApplication {
 }
 ```
 In this Application class we reference the DebugGhostBridge and also start it.
+
+#### using reflection (shorter way)
+The shorter way is just using reflection on your application class. You still need your own application class, but you can integrate everything for DebugGhost here without the need of an abstract class and application classes for each flavour.
+
+```java
+public class MyApplication extends Application {
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        //... whatever needs to be done in your application class
+        loadDebugGhost();
+    }
+
+    private void loadDebugGhost() {
+        try {
+            Class aClass = Class.forName("<full.qualified.package.name>.DebugGhostBridge");
+            Constructor constructor = aClass.getConstructor(new Class[]{Context.class, String.class, Integer.TYPE});
+            Method method = aClass.getMethod("startDebugGhost");
+
+            Object dgb = constructor.newInstance(context,
+                    MyDatabaseHelper.DATABASE_NAME, MyDatabaseHelper.DATABASE_VERSION);
+            method.invoke(dgb, new Object[]{});
+
+        } catch (Exception e) {
+            Log.i("DebugGhost", "DebugGhost not loaded: " + e.getMessage());
+        }
+    }
+}
+```
+
+The `full.qualified.package.name`-part is the package where you put your `DebugGhostBridge` in one (or more) of your flavours. Have a look at the screenshot in the section [include DebugGhostBridge](#include-debugghostbridge)
 
 [No SQLite Database?](./2---configuration#using-debugghost-without-sqlite-database)
 
