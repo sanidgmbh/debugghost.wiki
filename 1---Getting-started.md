@@ -22,15 +22,15 @@ allprojects {
 }
 ...
 ```
-Add the following line to your apps build.gradle (v1.0 is the tag, you can also use the commit hash)
+Add the following line to your apps build.gradle (v1.1.1 is the tag, you can also use the commit hash)
 ```gradle
 dependencies {
   ...
   // only compile for debug build-type
-  debugCompile 'com.github.sanidgmbh:debugghost:v1.0'
+  debugCompile 'com.github.sanidgmbh:debugghost:v1.1.1'
   
   // alternatively only for product flavours
-  // <productFlavourName>Compile 'com.github.sanidgmbh:debugghost:v1.0'
+  // <productFlavourName>Compile 'com.github.sanidgmbh:debugghost:v1.1.1'
 }
 ```
 
